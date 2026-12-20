@@ -1,0 +1,2 @@
+# Wokwi ESP32 Library Dependencies
+PubSubClient

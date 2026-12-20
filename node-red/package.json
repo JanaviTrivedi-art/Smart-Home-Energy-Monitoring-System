@@ -1,0 +1,12 @@
+{
+  "name": "smart-home-energy-monitoring-system-node-red",
+  "description": "Node-RED FlowFuse Dashboard 2.0 backend for the Smart Home Energy Monitoring System",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node-red -u . -p 1881 flow.json"
+  },
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.40.1"
+  }
+}

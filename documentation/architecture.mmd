@@ -1,0 +1,45 @@
+flowchart LR
+    subgraph WOKWI["Wokwi Simulation Environment"]
+        POT["Potentiometer\n(Simulated Current Proxy)"] -->|"Analog 0-3.3V\nGPIO34 (ADC1_CH6)"| ESP["ESP32 DevKit\nPubSubClient Firmware\nV = 230V, PF = 1.0"]
+    end
+
+    subgraph CLOUD["Public MQTT Broker"]
+        BROKER["HiveMQ Broker\nbroker.hivemq.com\nTCP: 1883 | WS: 8000\nTopic: smart-home-energy/\n483921658631108609/data"]
+    end
+
+    subgraph NODERED["Node-RED Runtime"]
+        MQTTIN["MQTT In Node\n(QoS 0, UTF-8)"] --> JSON["JSON Parser"]
+        JSON --> VAL["Validate & Extract\nTelemetry Function"]
+        JSON -.->|"Error"| CATCH["Catch Node &\nError Status"]
+        VAL -.->|"Error"| CATCH
+        MQTTIN -.->|"Connection Events"| STAT["Status Monitor\nFunction"]
+        VAL -->|"Heartbeat"| WDG["10s Resettable\nTrigger Watchdog"]
+        INIT["Startup Inject"] --> WDG
+        WDG --> WDG_FN["Stale-Data Handler\n(>10s Timeout)"]
+        VAL --> FMT["Format Readouts\n& Status"]
+        WDG_FN --> FMT
+        STAT --> FMT
+        CATCH --> FMT
+    end
+
+    subgraph DASH["FlowFuse Dashboard 2.0"]
+        BANNER["Header & Status Banner\n(MQTT, Active/Stale, Timestamp)"]
+        GAUGES["Gauges\nCurrent (A) | Voltage (V) | Power (W)"]
+        NUMS["Numerical Readouts\nA | V | W | kWh + Energy Card"]
+        CHART["Real-Time Line Chart\nPower (W) vs Time"]
+        DIAG["Diagnostics Panel\nMQTT | Stream | Timestamp | Watchdog"]
+        TOAST["Warning Notification\n(Stale Data >10s)"]
+    end
+
+    ESP -->|"Wi-Fi: Wokwi-GUEST\nJSON every ~2s (QoS 0)"| BROKER
+    BROKER -->|"TCP Port 1883"| MQTTIN
+    VAL --> GAUGES
+    VAL --> CHART
+    VAL --> BANNER
+    VAL --> NUMS
+    FMT --> NUMS
+    FMT --> DIAG
+    WDG_FN --> BANNER
+    WDG_FN --> TOAST
+    STAT --> BANNER
+    CATCH --> BANNER

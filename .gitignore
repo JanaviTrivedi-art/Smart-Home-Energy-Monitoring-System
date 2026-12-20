@@ -1,0 +1,30 @@
+# Node-RED runtime & dependencies
+node_modules/
+node-red/node_modules/
+node-red/lib/
+node-red/.config.*.json
+node-red/.config.*.json.backup
+node-red/flows_cred.json
+node-red/*.backup
+package-lock.json
+node-red/package-lock.json
+
+# Backups & temporary files
+*.bak
+*.tmp
+*.log
+*.swp
+*~
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

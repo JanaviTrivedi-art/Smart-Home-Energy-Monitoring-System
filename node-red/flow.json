@@ -1,0 +1,1025 @@
+[
+  {
+    "id": "shem00000000tab1",
+    "type": "tab",
+    "label": "Smart Home Energy Monitor",
+    "disabled": false,
+    "info": "Wokwi ESP32 -> HiveMQ MQTT -> Node-RED Dashboard 2.0 real-time energy monitoring flow.\nBroker: broker.hivemq.com:1883\nTopic: smart-home-energy/483921658631108609/data\nQoS: 0"
+  },
+  {
+    "id": "shem00000000base",
+    "type": "ui-base",
+    "name": "SMART HOME ENERGY MONITORING SYSTEM",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 3,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "allowDebugView": true
+  },
+  {
+    "id": "shem0000000theme",
+    "type": "ui-theme",
+    "name": "Energy Monitor Theme",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#0284c7",
+      "bgPage": "#f1f5f9",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cbd5e1"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "16px",
+      "groupGap": "16px",
+      "groupBorderRadius": "12px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "shem0000000page1",
+    "type": "ui-page",
+    "name": "SMART HOME ENERGY MONITORING SYSTEM",
+    "ui": "shem00000000base",
+    "path": "/energy",
+    "icon": "flash",
+    "layout": "grid",
+    "theme": "shem0000000theme",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "shem000000group1",
+    "type": "ui-group",
+    "name": "System Status & Live Overview",
+    "page": "shem0000000page1",
+    "width": 12,
+    "height": 1,
+    "order": 1,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "shem000000group2",
+    "type": "ui-group",
+    "name": "Electrical Parameter Gauges",
+    "page": "shem0000000page1",
+    "width": 12,
+    "height": 1,
+    "order": 2,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "shem000000group3",
+    "type": "ui-group",
+    "name": "Numerical Readings & Energy Monitor",
+    "page": "shem0000000page1",
+    "width": 12,
+    "height": 1,
+    "order": 3,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "shem000000group4",
+    "type": "ui-group",
+    "name": "Real-Time Power Graph",
+    "page": "shem0000000page1",
+    "width": 12,
+    "height": 1,
+    "order": 4,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "shem000000group5",
+    "type": "ui-group",
+    "name": "Connection & Data Diagnostics",
+    "page": "shem0000000page1",
+    "width": 12,
+    "height": 1,
+    "order": 5,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "shem000000broker",
+    "type": "mqtt-broker",
+    "name": "HiveMQ Energy Monitor",
+    "broker": "broker.hivemq.com",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "shem000000mqtt01",
+    "type": "mqtt in",
+    "z": "shem00000000tab1",
+    "name": "ESP32 Energy MQTT",
+    "topic": "smart-home-energy/483921658631108609/data",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "shem000000broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "shem000000json01"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000json01",
+    "type": "json",
+    "z": "shem00000000tab1",
+    "name": "Parse JSON Payload",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 380,
+    "y": 220,
+    "wires": [
+      [
+        "shem000000func01"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000func01",
+    "type": "function",
+    "z": "shem00000000tab1",
+    "name": "Validate & Extract Telemetry",
+    "func": "// Validate incoming JSON telemetry from ESP32 / HiveMQ\nconst HIGH_THRESHOLD_A = 15.0;\nconst OVERLOAD_THRESHOLD_A = 20.0;\n\nconst data = msg.payload;\n\nif (data === null || typeof data !== 'object' || Array.isArray(data)) {\n    node.status({ fill: 'red', shape: 'ring', text: 'Invalid payload (not JSON object)' });\n    node.warn('Dropped payload: expected JSON object');\n    return null;\n}\n\nconst required = ['current', 'voltage', 'power', 'energy'];\nfor (const key of required) {\n    const val = data[key];\n    if (typeof val !== 'number' || !Number.isFinite(val)) {\n        node.status({ fill: 'red', shape: 'ring', text: 'Invalid field: ' + key });\n        node.warn('Dropped payload: field \"' + key + '\" must be a finite number, got ' + String(val));\n        return null;\n    }\n    if (val < 0) {\n        node.status({ fill: 'red', shape: 'ring', text: 'Negative field: ' + key });\n        node.warn('Dropped payload: field \"' + key + '\" cannot be negative (' + val + ')');\n        return null;\n    }\n}\n\n// Sanity ceiling checks for residential single-phase simulation\nif (data.current > 200 || data.voltage > 500 || data.power > 100000) {\n    node.status({ fill: 'yellow', shape: 'ring', text: 'Out-of-range telemetry dropped' });\n    node.warn('Dropped out-of-range payload: ' + JSON.stringify(data));\n    return null;\n}\n\nconst nowMs = Date.now();\nconst nowIso = new Date(nowMs).toISOString();\nconst nowLocal = new Date(nowMs).toLocaleTimeString('en-IN', {\n    hour12: true,\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit'\n});\nconst nowDate = new Date(nowMs).toLocaleDateString('en-IN', {\n    day: '2-digit',\n    month: 'short',\n    year: 'numeric'\n});\n\nconst current = Number(data.current.toFixed(2));\nconst voltage = Number(data.voltage.toFixed(2));\nconst power   = Number(data.power.toFixed(2));\nconst energy  = Number(data.energy.toFixed(6));\n\n// 3-band load classification:\n//   0 - 14.99 A       -> NORMAL (green)\n//   15.00 - 20.00 A   -> HIGH (amber)\n//   > 20.00 - 30.00 A -> OVERLOAD (red)\nconst isOverload = current > OVERLOAD_THRESHOLD_A;\nconst loadStatus = isOverload\n    ? 'OVERLOAD'\n    : (current >= HIGH_THRESHOLD_A ? 'HIGH' : 'NORMAL');\n\n// Update persistent flow telemetry state\nconst prev = flow.get('shemState') || {\n    mqttStatus: 'CONNECTED',\n    mqttClass: 'ok',\n    sampleCount: 0,\n    peakPower: 0,\n    powerSum: 0,\n    overload: false\n};\n\nconst wasOverload = !!prev.overload;\nconst sampleCount = (prev.sampleCount || 0) + 1;\nconst peakPower = Math.max(prev.peakPower || 0, power);\nconst powerSum = (prev.powerSum || 0) + power;\nconst avgPower = Number((powerSum / sampleCount).toFixed(2));\n\nconst warningText = isOverload\n    ? 'OVERLOAD: ' + current.toFixed(2) + ' A exceeds ' + OVERLOAD_THRESHOLD_A.toFixed(2) + ' A limit!'\n    : (loadStatus === 'HIGH'\n        ? 'HIGH LOAD: ' + current.toFixed(2) + ' A (approaching 20 A limit)'\n        : 'Normal — receiving live telemetry');\n\nconst state = {\n    ...prev,\n    current,\n    voltage,\n    power,\n    energy,\n    energyWh: Number((energy * 1000).toFixed(3)),\n    sampleCount,\n    peakPower: Number(peakPower.toFixed(2)),\n    powerSum,\n    avgPower,\n    lastTsMs: nowMs,\n    lastTsIso: nowIso,\n    lastTsLocal: nowLocal + ' (' + nowDate + ')',\n    dataActive: true,\n    stale: false,\n    streamState: 'ACTIVE',\n    streamText: 'DATA LIVE',\n    overload: isOverload,\n    loadStatus,\n    highThresholdA: HIGH_THRESHOLD_A,\n    overloadThresholdA: OVERLOAD_THRESHOLD_A,\n    warningText,\n    parseError: ''\n};\n\nflow.set('shemState', state);\nnode.status({\n    fill: isOverload ? 'red' : (loadStatus === 'HIGH' ? 'yellow' : 'green'),\n    shape: 'dot',\n    text: loadStatus + ' | ' + current.toFixed(2) + ' A | ' + power.toFixed(0) + ' W'\n});\n\n// Dynamic Current Gauge styling & title\nconst gaugeClass = isOverload\n    ? 'shem-gauge-overload'\n    : (loadStatus === 'HIGH' ? 'shem-gauge-high' : '');\nconst gaugeLabel = isOverload\n    ? '⚠ Current Monitor — OVERLOAD'\n    : (loadStatus === 'HIGH' ? 'Current Monitor — HIGH' : 'Current Monitor — NORMAL');\n\n// Edge-triggered overload / recovery notification (reuses existing ui-notification node)\nlet notifyMsg = null;\nif (!wasOverload && isOverload) {\n    notifyMsg = {\n        topic: 'OVERLOAD WARNING',\n        payload: 'Current reached ' + current.toFixed(2) + ' A (exceeds ' + OVERLOAD_THRESHOLD_A.toFixed(2) + ' A limit) | Power: ' + power.toFixed(2) + ' W',\n        ui_update: { color: '#dc2626', displayTime: '8' }\n    };\n} else if (wasOverload && !isOverload) {\n    notifyMsg = {\n        topic: 'Overload Cleared',\n        payload: 'Current returned to ' + current.toFixed(2) + ' A (≤ ' + OVERLOAD_THRESHOLD_A.toFixed(2) + ' A). Load status: ' + loadStatus + '.',\n        ui_update: { color: '#16a34a', displayTime: '6' }\n    };\n}\n\n// 8 outputs:\n// [0] Current -> Current Gauge (with dynamic highlight class & label)\n// [1] Voltage -> Voltage Gauge\n// [2] Power   -> Power Gauge & Line Chart\n// [3] Energy  -> Energy raw debug\n// [4] Heartbeat -> 10s Stale-Data Watchdog trigger\n// [5] Full state -> Banner, KPI card & Format Readouts\n// [6] Debug object -> Debug sidebar\n// [7] Overload/Recovery Toast -> Existing ui-notification node\nreturn [\n    {\n        payload: current,\n        topic: 'Current (A)',\n        timestamp: nowMs,\n        class: gaugeClass,\n        ui_update: { label: gaugeLabel }\n    },\n    { payload: voltage, topic: 'Voltage (V)', timestamp: nowMs },\n    { payload: power,   topic: 'Power (W)',   timestamp: nowMs },\n    { payload: energy,  topic: 'Energy (kWh)', timestamp: nowMs },\n    { payload: 'heartbeat', timestamp: nowMs },\n    { payload: state },\n    { payload: { current, voltage, power, energy, loadStatus, overload: isOverload, ts: nowIso, sampleCount } },\n    notifyMsg\n];",
+    "outputs": 8,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 630,
+    "y": 220,
+    "wires": [
+      [
+        "shem000000gau01"
+      ],
+      [
+        "shem000000gau02"
+      ],
+      [
+        "shem000000gau03",
+        "shem000000cht01"
+      ],
+      [
+        "shem000000dbg02"
+      ],
+      [
+        "shem000000trig01"
+      ],
+      [
+        "shem000000tpl01",
+        "shem000000tpl02",
+        "shem000000func05"
+      ],
+      [
+        "shem000000dbg01"
+      ],
+      [
+        "shem000000noti01"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000func05",
+    "type": "function",
+    "z": "shem00000000tab1",
+    "name": "Format Readouts & Status",
+    "func": "const state = msg.payload;\nif (!state || typeof state !== 'object') return null;\n\nconst fmtCurrent = (typeof state.current === 'number') ? state.current.toFixed(2) + ' A' : '-- A';\nconst fmtVoltage = (typeof state.voltage === 'number') ? state.voltage.toFixed(2) + ' V' : '-- V';\nconst fmtPower   = (typeof state.power === 'number')   ? state.power.toFixed(2) + ' W' : '-- W';\nconst fmtEnergy  = (typeof state.energy === 'number')  ? state.energy.toFixed(6) + ' kWh' : '-- kWh';\n\n// 1) Broker connection (Node-RED <-> HiveMQ subscriber)\nconst brokerStatusText = state.mqttStatus === 'CONNECTED'\n    ? 'MQTT CONNECTED'\n    : (state.mqttStatus === 'RECONNECTING' ? 'MQTT RECONNECTING' : 'MQTT DISCONNECTED');\n\n// 2) ESP32 publisher telemetry liveness\nconst publisherText = state.stale\n    ? 'ESP32 PUBLISHER INACTIVE'\n    : (state.dataActive ? 'DATA LIVE' : 'WAITING FOR ESP32');\n\n// 3) Data freshness (10-second watchdog)\nconst freshnessText = state.stale\n    ? 'DATA STALE (>10s)'\n    : (state.dataActive ? 'DATA LIVE' : 'WAITING (0-10s)');\n\nreturn [\n    { payload: fmtCurrent },\n    { payload: fmtVoltage },\n    { payload: fmtPower },\n    { payload: fmtEnergy },\n    { payload: brokerStatusText },\n    { payload: publisherText },\n    { payload: state.lastTsLocal || 'No messages yet' },\n    { payload: state.warningText || freshnessText }\n];",
+    "outputs": 8,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 920,
+    "y": 360,
+    "wires": [
+      [
+        "shem000000txt01"
+      ],
+      [
+        "shem000000txt02"
+      ],
+      [
+        "shem000000txt03"
+      ],
+      [
+        "shem000000txt04"
+      ],
+      [
+        "shem000000txt05"
+      ],
+      [
+        "shem000000txt06"
+      ],
+      [
+        "shem000000txt07"
+      ],
+      [
+        "shem000000txt08"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000gau01",
+    "type": "ui-gauge",
+    "z": "shem00000000tab1",
+    "name": "Current Gauge (A)",
+    "group": "shem000000group2",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "4",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Current Monitor — NORMAL",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "A",
+    "icon": "",
+    "prefix": "",
+    "suffix": " A",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#22c55e",
+        "text": "NORMAL",
+        "textType": "label"
+      },
+      {
+        "from": "15",
+        "color": "#f59e0b",
+        "text": "HIGH",
+        "textType": "label"
+      },
+      {
+        "from": "20.01",
+        "color": "#ef4444",
+        "text": "OVERLOAD",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "30",
+    "sizeThickness": 18,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 910,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "shem000000gau02",
+    "type": "ui-gauge",
+    "z": "shem00000000tab1",
+    "name": "Voltage Gauge (V)",
+    "group": "shem000000group2",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "4",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Voltage Monitor",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "V",
+    "icon": "",
+    "prefix": "",
+    "suffix": " V",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#f59e0b",
+        "text": "Low",
+        "textType": "label"
+      },
+      {
+        "from": "200",
+        "color": "#22c55e",
+        "text": "Nominal",
+        "textType": "label"
+      },
+      {
+        "from": "250",
+        "color": "#ef4444",
+        "text": "High",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "280",
+    "sizeThickness": 18,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 910,
+    "y": 130,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "shem000000gau03",
+    "type": "ui-gauge",
+    "z": "shem00000000tab1",
+    "name": "Power Gauge (W)",
+    "group": "shem000000group2",
+    "order": 3,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "4",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Power Monitor",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "W",
+    "icon": "",
+    "prefix": "",
+    "suffix": " W",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#22c55e",
+        "text": "Low",
+        "textType": "label"
+      },
+      {
+        "from": "2300",
+        "color": "#f59e0b",
+        "text": "Medium",
+        "textType": "label"
+      },
+      {
+        "from": "4600",
+        "color": "#ef4444",
+        "text": "Peak",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "7000",
+    "sizeThickness": 18,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 910,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "shem000000cht01",
+    "type": "ui-chart",
+    "z": "shem00000000tab1",
+    "group": "shem000000group4",
+    "name": "Real-Time Power Graph",
+    "label": "Live Power Consumption (W)",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "Time",
+    "xAxisProperty": null,
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Power (W)",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": "3",
+    "showLegend": true,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "100",
+    "colors": [
+      "#0284c7",
+      "#ef4444",
+      "#22c55e",
+      "#f59e0b"
+    ],
+    "textColor": [
+      "#334155"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e2e8f0"
+    ],
+    "gridColorDefault": true,
+    "width": 12,
+    "height": 5,
+    "className": "",
+    "interpolation": "smooth",
+    "x": 920,
+    "y": 230,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "shem000000tpl01",
+    "type": "ui-template",
+    "z": "shem00000000tab1",
+    "group": "shem000000group1",
+    "page": "",
+    "ui": "",
+    "name": "System Header & Status Banner",
+    "order": 1,
+    "width": 12,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"shem-banner\" :class=\"bannerClass\">\n    <div class=\"shem-header-row\">\n      <div class=\"shem-title-block\">\n        <span class=\"shem-eyebrow\">IOT REAL-TIME TELEMETRY &bull; NODE-RED DASHBOARD 2.0</span>\n        <h1 class=\"shem-title\">SMART HOME ENERGY MONITORING SYSTEM</h1>\n        <p class=\"shem-subtitle\">\n          Pipeline: Wokwi ESP32 (GPIO34) &rarr; HiveMQ MQTT &rarr; Node-RED &rarr; Live Dashboard\n        </p>\n      </div>\n\n      <div class=\"shem-status-stack\">\n        <div class=\"shem-pill\" :class=\"mqttPillClass\">\n          <span class=\"shem-dot\"></span>\n          {{ brokerPillText }}\n        </div>\n        <div class=\"shem-pill\" :class=\"streamPillClass\">\n          <span class=\"shem-dot\"></span>\n          {{ freshnessPillText }}\n        </div>\n        <div class=\"shem-pill\" :class=\"publisherPillClass\">\n          <span class=\"shem-dot\"></span>\n          {{ publisherPillText }}\n        </div>\n        <div class=\"shem-pill\" :class=\"loadPillClass\">\n          <span class=\"shem-dot\"></span>\n          LOAD: {{ loadBadgeText }}\n        </div>\n      </div>\n    </div>\n\n    <div v-if=\"isOverloadAlert\" class=\"shem-overload-box\">\n      <span class=\"shem-alert-icon\">&#9888;</span>\n      <div>\n        <strong>OVERLOAD WARNING:</strong>\n        Current is <strong>{{ Number(state.current).toFixed(2) }} A</strong>\n        (exceeds <strong>{{ Number(state.overloadThresholdA || 20).toFixed(2) }} A</strong> limit).\n        Estimated power: <strong>{{ Number(state.power || 0).toFixed(2) }} W</strong>.\n        Reduce load to 20.00 A or below to restore normal status.\n      </div>\n    </div>\n\n    <div v-if=\"isStaleAlert\" class=\"shem-alert-box\">\n      <span class=\"shem-alert-icon\">&#9888;</span>\n      <div>\n        <strong>DATA STALE — ESP32 PUBLISHER INACTIVE:</strong>\n        Node-RED is <strong>{{ brokerPillText }}</strong>, but no ESP32 telemetry arrived for\n        <span v-if=\"ageSeconds !== null\">{{ ageSeconds }} seconds</span>\n        <span v-else>more than 10 seconds</span>.\n        Verify that the Wokwi ESP32 simulation is running and publishing to\n        <code>smart-home-energy/483921658631108609/data</code>.\n      </div>\n    </div>\n\n    <div class=\"shem-meta-grid\">\n      <div class=\"shem-chip\">\n        <span class=\"shem-chip-label\">MQTT Broker</span>\n        <span class=\"shem-chip-val shem-mono\">broker.hivemq.com:1883</span>\n      </div>\n      <div class=\"shem-chip\">\n        <span class=\"shem-chip-label\">Subscribed Topic (QoS 0)</span>\n        <span class=\"shem-chip-val shem-mono\">smart-home-energy/483921658631108609/data</span>\n      </div>\n      <div class=\"shem-chip\">\n        <span class=\"shem-chip-label\">Last Message</span>\n        <span class=\"shem-chip-val\">{{ lastMessageDisplay }}</span>\n      </div>\n      <div class=\"shem-chip\">\n        <span class=\"shem-chip-label\">Samples Received</span>\n        <span class=\"shem-chip-val\">{{ state.sampleCount || 0 }}</span>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      state: {\n        mqttStatus: 'CONNECTING',\n        mqttClass: 'warn',\n        streamState: 'WAITING',\n        streamText: 'Waiting for data...',\n        stale: false,\n        dataActive: false,\n        lastTsMs: null,\n        lastTsLocal: 'No messages yet',\n        sampleCount: 0,\n        current: null,\n        power: null,\n        overload: false,\n        loadStatus: 'WAITING',\n        overloadThresholdA: 20,\n        parseError: ''\n      },\n      nowMs: Date.now(),\n      tickTimer: null\n    }\n  },\n  computed: {\n    ageSeconds() {\n      if (!this.state.lastTsMs) return null\n      return Math.max(0, Math.floor((this.nowMs - this.state.lastTsMs) / 1000))\n    },\n    isOverloadAlert() {\n      return !!this.state.overload && !this.isStaleAlert\n    },\n    loadBadgeText() {\n      if (this.state.loadStatus === 'OVERLOAD') return 'OVERLOAD'\n      if (this.state.loadStatus === 'HIGH') return 'HIGH'\n      if (this.state.loadStatus === 'NORMAL') return 'NORMAL'\n      return 'WAITING'\n    },\n    loadPillClass() {\n      if (this.state.loadStatus === 'OVERLOAD') return 'shem-pill-err shem-pill-pulse'\n      if (this.state.loadStatus === 'HIGH') return 'shem-pill-warn'\n      if (this.state.loadStatus === 'NORMAL') return 'shem-pill-ok'\n      return 'shem-pill-warn'\n    },\n    isStaleAlert() {\n      if (this.state.stale) return true\n      if (this.ageSeconds !== null && this.ageSeconds >= 10) return true\n      return false\n    },\n    brokerPillText() {\n      if (this.state.mqttClass === 'ok') return 'MQTT CONNECTED'\n      if (this.state.mqttClass === 'warn') return 'MQTT RECONNECTING'\n      return 'MQTT DISCONNECTED'\n    },\n    freshnessPillText() {\n      if (this.isStaleAlert) return 'DATA STALE (>10s)'\n      if (this.state.dataActive && this.state.mqttClass === 'ok') return 'DATA LIVE'\n      return 'WAITING FOR DATA'\n    },\n    publisherPillText() {\n      if (this.isStaleAlert) return 'ESP32 PUBLISHER INACTIVE'\n      if (this.state.dataActive) return 'ESP32: PUBLISHING'\n      return 'ESP32: WAITING'\n    },\n    publisherPillClass() {\n      if (this.isStaleAlert) return 'shem-pill-err'\n      if (this.state.dataActive) return 'shem-pill-ok'\n      return 'shem-pill-warn'\n    },\n    streamBadgeText() {\n      if (this.isStaleAlert) return 'DATA STALE (>10s)'\n      if (this.state.dataActive) return 'DATA LIVE'\n      return 'WAITING'\n    },\n    mqttPillClass() {\n      if (this.state.mqttClass === 'ok') return 'shem-pill-ok'\n      if (this.state.mqttClass === 'warn') return 'shem-pill-warn'\n      return 'shem-pill-err'\n    },\n    streamPillClass() {\n      if (this.isStaleAlert) return 'shem-pill-err'\n      if (this.state.dataActive) return 'shem-pill-ok'\n      return 'shem-pill-warn'\n    },\n    bannerClass() {\n      if (this.state.mqttClass !== 'ok' || this.isOverloadAlert || this.isStaleAlert) return 'shem-border-err'\n      if (this.state.loadStatus === 'HIGH') return 'shem-border-warn'\n      if (this.state.dataActive && this.state.mqttClass === 'ok') return 'shem-border-ok'\n      return 'shem-border-info'\n    },\n    lastMessageDisplay() {\n      if (!this.state.lastTsMs) return 'No messages yet'\n      return this.state.lastTsLocal + ' (' + this.ageSeconds + 's ago)'\n    }\n  },\n  mounted() {\n    this.tickTimer = setInterval(() => {\n      this.nowMs = Date.now()\n    }, 1000)\n  },\n  beforeUnmount() {\n    if (this.tickTimer) clearInterval(this.tickTimer)\n  },\n  watch: {\n    msg: {\n      immediate: true,\n      handler(newMsg) {\n        if (newMsg && newMsg.payload && typeof newMsg.payload === 'object') {\n          this.state = { ...this.state, ...newMsg.payload }\n          this.nowMs = Date.now()\n        }\n      }\n    }\n  }\n}\n</script>\n\n<style>\n.shem-banner {\n  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);\n  color: #f8fafc;\n  border-radius: 12px;\n  padding: 18px 22px;\n  border-left: 6px solid #0284c7;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n  width: 100%;\n  box-sizing: border-box;\n}\n.shem-border-ok { border-left-color: #22c55e; }\n.shem-border-warn { border-left-color: #f59e0b; }\n.shem-border-err { border-left-color: #ef4444; }\n.shem-border-info { border-left-color: #38bdf8; }\n.shem-header-row {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: flex-start;\n  gap: 14px;\n  margin-bottom: 14px;\n}\n.shem-eyebrow {\n  font-size: 0.7rem;\n  font-weight: 700;\n  letter-spacing: 0.1em;\n  color: #38bdf8;\n  display: block;\n  margin-bottom: 4px;\n}\n.shem-title {\n  margin: 0;\n  font-size: 1.45rem;\n  font-weight: 800;\n  letter-spacing: 0.02em;\n  color: #ffffff;\n  line-height: 1.2;\n}\n.shem-subtitle {\n  margin: 5px 0 0 0;\n  font-size: 0.85rem;\n  color: #cbd5e1;\n}\n.shem-status-stack {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  align-items: center;\n}\n.shem-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 6px 12px;\n  border-radius: 999px;\n  font-size: 0.76rem;\n  font-weight: 800;\n  letter-spacing: 0.04em;\n}\n.shem-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  display: inline-block;\n}\n.shem-pill-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }\n.shem-pill-ok .shem-dot { background: #22c55e; }\n.shem-pill-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }\n.shem-pill-warn .shem-dot { background: #f59e0b; }\n.shem-pill-err { background: rgba(239, 68, 68, 0.25); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.6); }\n.shem-pill-err .shem-dot { background: #ef4444; }\n.shem-alert-box {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: rgba(239, 68, 68, 0.18);\n  border: 1px solid rgba(248, 113, 113, 0.65);\n  color: #fee2e2;\n  border-radius: 8px;\n  padding: 10px 14px;\n  font-size: 0.84rem;\n  margin-bottom: 14px;\n}\n.shem-alert-box code {\n  background: rgba(15, 23, 42, 0.6);\n  padding: 1px 6px;\n  border-radius: 4px;\n  color: #fde68a;\n  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n}\n.shem-alert-icon { font-size: 1.25rem; }\n.shem-overload-box {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: rgba(220, 38, 38, 0.28);\n  border: 2px solid #f87171;\n  color: #fef2f2;\n  border-radius: 8px;\n  padding: 11px 14px;\n  font-size: 0.88rem;\n  margin-bottom: 12px;\n  box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);\n}\n.shem-pill-pulse {\n  animation: shemPulse 1.1s ease-in-out infinite;\n}\n@keyframes shemPulse {\n  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }\n  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }\n}\n/* Dynamic Current Gauge highlighting classes applied via msg.class */\n.shem-gauge-overload {\n  border: 2px solid #ef4444 !important;\n  background: #fef2f2 !important;\n  border-radius: 10px !important;\n  box-shadow: 0 0 16px rgba(239, 68, 68, 0.35) !important;\n  transition: all 0.25s ease;\n}\n.shem-gauge-high {\n  border: 2px solid #f59e0b !important;\n  background: #fffbeb !important;\n  border-radius: 10px !important;\n  box-shadow: 0 0 10px rgba(245, 158, 11, 0.22) !important;\n  transition: all 0.25s ease;\n}\n.shem-meta-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));\n  gap: 10px;\n}\n.shem-chip {\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid rgba(148, 163, 184, 0.25);\n  border-radius: 8px;\n  padding: 8px 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.shem-chip-label {\n  font-size: 0.66rem;\n  text-transform: uppercase;\n  letter-spacing: 0.07em;\n  color: #94a3b8;\n  font-weight: 700;\n}\n.shem-chip-val {\n  font-size: 0.84rem;\n  font-weight: 600;\n  color: #f1f5f9;\n  word-break: break-all;\n}\n.shem-mono {\n  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n  font-size: 0.78rem;\n}\n</style>",
+    "noerr": 0,
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1180,
+    "y": 280,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "shem000000tpl02",
+    "type": "ui-template",
+    "z": "shem00000000tab1",
+    "group": "shem000000group3",
+    "page": "",
+    "ui": "",
+    "name": "Energy Monitor KPI Card",
+    "order": 5,
+    "width": 12,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"shem-energy-card\">\n    <div class=\"shem-energy-hero\">\n      <div class=\"shem-energy-label\">ACCUMULATED ENERGY CONSUMPTION</div>\n      <div class=\"shem-energy-value-row\">\n        <span class=\"shem-energy-num\">{{ formattedKWh }}</span>\n        <span class=\"shem-energy-unit\">kWh</span>\n      </div>\n      <div class=\"shem-energy-sub\">\n        Equivalent: <strong>{{ formattedWh }} Wh</strong> &nbsp;|&nbsp;\n        Integrated as &Sigma;(P &times; &Delta;t) / 1000\n      </div>\n    </div>\n\n    <div class=\"shem-energy-stats\">\n      <div class=\"shem-stat-box\">\n        <span class=\"shem-stat-label\">Peak Power</span>\n        <span class=\"shem-stat-val\">{{ formattedPeak }} W</span>\n      </div>\n      <div class=\"shem-stat-box\">\n        <span class=\"shem-stat-label\">Average Power</span>\n        <span class=\"shem-stat-val\">{{ formattedAvg }} W</span>\n      </div>\n      <div class=\"shem-stat-box\">\n        <span class=\"shem-stat-label\">Power Factor</span>\n        <span class=\"shem-stat-val\">1.00 (Assumed)</span>\n      </div>\n      <div class=\"shem-stat-box\">\n        <span class=\"shem-stat-label\">Load Status</span>\n        <span class=\"shem-stat-val\" :class=\"loadTextClass\">{{ loadStatusText }}</span>\n      </div>\n      <div class=\"shem-stat-box\">\n        <span class=\"shem-stat-label\">Input Mode</span>\n        <span class=\"shem-stat-val shem-stat-note\">Simulated (GPIO34)</span>\n      </div>\n    </div>\n\n    <div class=\"shem-disclaimer\">\n      <strong>Simulation Notice:</strong> Potentiometer acts as a proxy for current (not an SCT-013 sensor). Voltage is assumed fixed at 230 V AC with unity power factor (PF = 1.0). Not a calibrated or certified electricity meter.\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      state: {\n        energy: null,\n        energyWh: null,\n        peakPower: 0,\n        avgPower: 0,\n        loadStatus: 'WAITING'\n      }\n    }\n  },\n  computed: {\n    formattedKWh() {\n      return (typeof this.state.energy === 'number') ? this.state.energy.toFixed(6) : '0.000000'\n    },\n    formattedWh() {\n      return (typeof this.state.energyWh === 'number') ? this.state.energyWh.toFixed(3) : '0.000'\n    },\n    formattedPeak() {\n      return (typeof this.state.peakPower === 'number') ? this.state.peakPower.toFixed(2) : '0.00'\n    },\n    formattedAvg() {\n      return (typeof this.state.avgPower === 'number') ? this.state.avgPower.toFixed(2) : '0.00'\n    },\n    loadStatusText() {\n      return this.state.loadStatus || 'WAITING'\n    },\n    loadTextClass() {\n      if (this.state.loadStatus === 'OVERLOAD') return 'shem-load-overload'\n      if (this.state.loadStatus === 'HIGH') return 'shem-load-high'\n      if (this.state.loadStatus === 'NORMAL') return 'shem-load-normal'\n      return ''\n    }\n  },\n  watch: {\n    msg: {\n      immediate: true,\n      handler(newMsg) {\n        if (newMsg && newMsg.payload && typeof newMsg.payload === 'object') {\n          this.state = { ...this.state, ...newMsg.payload }\n        }\n      }\n    }\n  }\n}\n</script>\n\n<style>\n.shem-energy-card {\n  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);\n  border: 1px solid #bae6fd;\n  border-radius: 12px;\n  padding: 16px 20px;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n  color: #0f172a;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  width: 100%;\n  box-sizing: border-box;\n}\n.shem-energy-hero {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n.shem-energy-label {\n  font-size: 0.72rem;\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  color: #0369a1;\n  margin-bottom: 4px;\n}\n.shem-energy-value-row {\n  display: flex;\n  align-items: baseline;\n  justify-content: center;\n  gap: 8px;\n}\n.shem-energy-num {\n  font-size: 2.5rem;\n  font-weight: 800;\n  color: #0c4a6e;\n  line-height: 1.05;\n  font-variant-numeric: tabular-nums;\n  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n}\n.shem-energy-unit {\n  font-size: 1.25rem;\n  font-weight: 700;\n  color: #0284c7;\n}\n.shem-energy-sub {\n  margin-top: 4px;\n  font-size: 0.82rem;\n  color: #334155;\n}\n.shem-energy-stats {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  gap: 10px;\n}\n.shem-stat-box {\n  background: #ffffff;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n  padding: 9px 12px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 2px;\n}\n.shem-stat-label {\n  font-size: 0.68rem;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  color: #64748b;\n  font-weight: 700;\n}\n.shem-stat-val {\n  font-size: 0.95rem;\n  font-weight: 800;\n  color: #0f172a;\n}\n.shem-stat-note {\n  color: #0369a1;\n}\n.shem-load-normal { color: #16a34a; }\n.shem-load-high { color: #d97706; }\n.shem-load-overload { color: #dc2626; }\n.shem-disclaimer {\n  font-size: 0.76rem;\n  color: #475569;\n  background: rgba(255, 255, 255, 0.75);\n  border-left: 3px solid #f59e0b;\n  border-radius: 4px;\n  padding: 7px 10px;\n  line-height: 1.4;\n}\n</style>",
+    "noerr": 0,
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1170,
+    "y": 330,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "shem000000txt01",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group3",
+    "order": 1,
+    "width": 3,
+    "height": 1,
+    "name": "Current Reading",
+    "label": "Current",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 22,
+    "color": "#0f172a",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt02",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group3",
+    "order": 2,
+    "width": 3,
+    "height": 1,
+    "name": "Voltage Reading",
+    "label": "Voltage",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 22,
+    "color": "#0f172a",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt03",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group3",
+    "order": 3,
+    "width": 3,
+    "height": 1,
+    "name": "Power Reading",
+    "label": "Active Power",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 22,
+    "color": "#0284c7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt04",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group3",
+    "order": 4,
+    "width": 3,
+    "height": 1,
+    "name": "Energy Reading",
+    "label": "Total Energy",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 22,
+    "color": "#0369a1",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt05",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group5",
+    "order": 1,
+    "width": 3,
+    "height": 1,
+    "name": "MQTT Connection Status",
+    "label": "MQTT Broker (Node-RED ↔ HiveMQ)",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 15,
+    "color": "#0f172a",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 550,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt06",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group5",
+    "order": 2,
+    "width": 3,
+    "height": 1,
+    "name": "Incoming Data Status",
+    "label": "ESP32 Telemetry Publisher",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 15,
+    "color": "#0f172a",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 590,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt07",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group5",
+    "order": 3,
+    "width": 3,
+    "height": 1,
+    "name": "Last Message Timestamp",
+    "label": "Last Telemetry Message",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 14,
+    "color": "#334155",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 630,
+    "wires": []
+  },
+  {
+    "id": "shem000000txt08",
+    "type": "ui-text",
+    "z": "shem00000000tab1",
+    "group": "shem000000group5",
+    "order": 4,
+    "width": 3,
+    "height": 1,
+    "name": "Stale Watchdog Alert",
+    "label": "Data Freshness / Status",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Helvetica, sans-serif",
+    "fontSize": 14,
+    "color": "#334155",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1210,
+    "y": 670,
+    "wires": []
+  },
+  {
+    "id": "shem000000trig01",
+    "type": "trigger",
+    "z": "shem00000000tab1",
+    "name": "10s Stale-Data Watchdog",
+    "op1": "",
+    "op2": "{\"stale\":true,\"dataActive\":false}",
+    "op1type": "nul",
+    "op2type": "json",
+    "duration": "10",
+    "extend": true,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "x": 390,
+    "y": 440,
+    "wires": [
+      [
+        "shem000000func02"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000func02",
+    "type": "function",
+    "z": "shem00000000tab1",
+    "name": "Handle Data Activity / Stale Alert",
+    "func": "const evt = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nconst prev = flow.get('shemState') || {\n    mqttStatus: 'CONNECTING',\n    mqttClass: 'warn',\n    current: null,\n    voltage: null,\n    power: null,\n    energy: null,\n    energyWh: null,\n    peakPower: 0,\n    avgPower: 0,\n    sampleCount: 0,\n    lastTsMs: null,\n    lastTsLocal: 'No messages yet'\n};\n\nconst isStale = !!(evt && evt.stale);\nconst state = {\n    ...prev,\n    stale: isStale,\n    dataActive: !isStale,\n    streamState: isStale ? 'STALE' : 'ACTIVE',\n    streamText: isStale ? 'ESP32 PUBLISHER INACTIVE' : 'DATA LIVE',\n    warningText: isStale\n        ? 'DATA STALE: No ESP32 telemetry received for >10s'\n        : 'Normal — receiving live telemetry'\n};\n\nflow.set('shemState', state);\nnode.status({\n    fill: isStale ? 'yellow' : 'green',\n    shape: isStale ? 'ring' : 'dot',\n    text: isStale ? 'STALE (>10s)' : 'ACTIVE'\n});\n\n// Output 1 -> Dashboard banner & diagnostics\n// Output 2 -> Toast notification (only on STALE transition)\nconst toast = isStale\n    ? {\n        topic: 'Stale Data Warning',\n        payload: 'No MQTT message received from broker.hivemq.com for over 10 seconds.',\n        ui_update: { color: '#dc2626', displayTime: '6' }\n      }\n    : null;\n\nreturn [{ payload: state }, toast];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 650,
+    "y": 440,
+    "wires": [
+      [
+        "shem000000tpl01",
+        "shem000000func05"
+      ],
+      [
+        "shem000000noti01"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000noti01",
+    "type": "ui-notification",
+    "z": "shem00000000tab1",
+    "ui": "shem00000000base",
+    "position": "top right",
+    "colorDefault": false,
+    "color": "#dc2626",
+    "displayTime": "6",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Dismiss",
+    "allowConfirm": false,
+    "confirmText": "OK",
+    "raw": false,
+    "className": "",
+    "name": "Stale-Data Warning Toast",
+    "x": 940,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "shem000000stat01",
+    "type": "status",
+    "z": "shem00000000tab1",
+    "name": "Watch MQTT Connection",
+    "scope": [
+      "shem000000mqtt01"
+    ],
+    "x": 160,
+    "y": 560,
+    "wires": [
+      [
+        "shem000000func03"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000func03",
+    "type": "function",
+    "z": "shem00000000tab1",
+    "name": "Map MQTT Connection Status",
+    "func": "const st = msg.status || {};\nconst raw = String(st.text || '').toLowerCase();\n\nlet mqttStatus = 'DISCONNECTED';\nlet mqttClass = 'err';\n\nif (raw.includes('connected') && !raw.includes('disconnected') && !raw.includes('reconnecting')) {\n    mqttStatus = 'CONNECTED';\n    mqttClass = 'ok';\n} else if (raw.includes('connecting') || raw.includes('reconnect')) {\n    mqttStatus = 'RECONNECTING';\n    mqttClass = 'warn';\n} else if (st.fill === 'green') {\n    mqttStatus = 'CONNECTED';\n    mqttClass = 'ok';\n} else if (st.fill === 'yellow') {\n    mqttStatus = 'RECONNECTING';\n    mqttClass = 'warn';\n}\n\nconst prev = flow.get('shemState') || {\n    current: null,\n    voltage: null,\n    power: null,\n    energy: null,\n    energyWh: null,\n    peakPower: 0,\n    avgPower: 0,\n    sampleCount: 0,\n    lastTsMs: null,\n    lastTsLocal: 'No messages yet',\n    stale: false,\n    dataActive: false,\n    streamState: 'WAITING',\n    streamText: 'Waiting for data...',\n    warningText: 'Waiting for first MQTT message'\n};\n\nconst state = {\n    ...prev,\n    mqttStatus,\n    mqttClass\n};\n\nflow.set('shemState', state);\nnode.status({\n    fill: mqttClass === 'ok' ? 'green' : (mqttClass === 'warn' ? 'yellow' : 'red'),\n    shape: 'dot',\n    text: mqttStatus\n});\n\nreturn { payload: state };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 560,
+    "wires": [
+      [
+        "shem000000tpl01",
+        "shem000000func05"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000inj01",
+    "type": "inject",
+    "z": "shem00000000tab1",
+    "name": "Initialize Dashboard State",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "init",
+    "payloadType": "str",
+    "x": 160,
+    "y": 340,
+    "wires": [
+      [
+        "shem000000func04"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000func04",
+    "type": "function",
+    "z": "shem00000000tab1",
+    "name": "Init State & Arm Watchdog",
+    "func": "const state = {\n    mqttStatus: 'CONNECTING',\n    mqttClass: 'warn',\n    current: null,\n    voltage: null,\n    power: null,\n    energy: null,\n    energyWh: null,\n    peakPower: 0,\n    avgPower: 0,\n    powerSum: 0,\n    sampleCount: 0,\n    lastTsMs: null,\n    lastTsIso: null,\n    lastTsLocal: 'No messages yet',\n    dataActive: false,\n    stale: false,\n    streamState: 'WAITING',\n    streamText: 'Waiting for data...',\n    warningText: 'Monitoring started — awaiting telemetry',\n    overload: false,\n    loadStatus: 'WAITING',\n    highThresholdA: 15.0,\n    overloadThresholdA: 20.0,\n    parseError: ''\n};\nflow.set('shemState', state);\n\n// Output 1 -> Dashboard initial state\n// Output 2 -> Arm 10s stale-data watchdog so silence after startup alerts automatically\nreturn [{ payload: state }, { payload: 'startup-arm' }];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 340,
+    "wires": [
+      [
+        "shem000000tpl01",
+        "shem000000tpl02",
+        "shem000000func05"
+      ],
+      [
+        "shem000000trig01"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000cat01",
+    "type": "catch",
+    "z": "shem00000000tab1",
+    "name": "Catch JSON / Validation Errors",
+    "scope": [
+      "shem000000json01",
+      "shem000000func01"
+    ],
+    "uncaught": false,
+    "x": 180,
+    "y": 660,
+    "wires": [
+      [
+        "shem000000func06",
+        "shem000000dbg03"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000func06",
+    "type": "function",
+    "z": "shem00000000tab1",
+    "name": "Format Parse Error",
+    "func": "const errMsg = (msg.error && msg.error.message) ? msg.error.message : 'JSON parse error';\nconst prev = flow.get('shemState') || {};\nconst state = {\n    ...prev,\n    parseError: errMsg,\n    warningText: 'Payload error: ' + errMsg\n};\nflow.set('shemState', state);\nnode.status({ fill: 'red', shape: 'ring', text: errMsg });\nreturn { payload: state };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 660,
+    "wires": [
+      [
+        "shem000000tpl01",
+        "shem000000func05"
+      ]
+    ]
+  },
+  {
+    "id": "shem000000dbg01",
+    "type": "debug",
+    "z": "shem00000000tab1",
+    "name": "Validated Telemetry",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 910,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "shem000000dbg02",
+    "type": "debug",
+    "z": "shem00000000tab1",
+    "name": "Energy Raw (kWh)",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 910,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "shem000000dbg03",
+    "type": "debug",
+    "z": "shem00000000tab1",
+    "name": "Payload Errors",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 410,
+    "y": 720,
+    "wires": []
+  }
+]
